@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Alkhalaf | Cyber Security Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dim: #00cc66;
+    --green-dark: #004422;
+    --red: #ff3355;
+    --cyan: #00eeff;
+    --yellow: #ffcc00;
+    --bg: #020a06;
+    --bg2: #030d08;
+    --panel: rgba(0,255,136,0.04);
+    --border: rgba(0,255,136,0.15);
+    --text: #c8f0d8;
+    --text-dim: #5a8a6a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 16px; height: 16px;
+    border: 2px solid var(--green);
+    position: fixed; top:0; left:0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  .cursor-trail {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    opacity: 0.5;
+    transition: all 0.08s;
+  }
+  body:hover .cursor { background: rgba(0,255,136,0.1); }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset:0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none; z-index: 1000;
+    animation: scanMove 8s linear infinite;
+  }
+  @keyframes scanMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* MATRIX RAIN CANVAS */
+  #matrix-canvas {
+    position: fixed; top:0; left:0;
+    width:100%; height:100%;
+    opacity: 0.07; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0;
+    z-index: 500;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(2,10,6,0.95), transparent);
+    border-bottom: 1px solid rgba(0,255,136,0.08);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px; font-weight:700;
+    color: var(--green);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display:flex; gap:40px; list-style:none; }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; color: var(--text-dim);
+    text-decoration:none; letter-spacing:2px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::before {
+    content: '> ';
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::before { opacity:1; }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 10; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes gridPulse {
+    from { opacity:0.5; }
+    to { opacity:1; }
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: glowPulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes glowPulse {
+    from { transform: translate(-50%,-50%) scale(1); opacity:0.8; }
+    to { transform: translate(-50%,-50%) scale(1.2); opacity:1; }
+  }
+
+  .hero-content { max-width: 900px; position: relative; z-index:2; }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--green);
+    letter-spacing: 4px; text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap:10px;
+  }
+  .hero-tag::before { content:''; width:40px; height:1px; background: var(--green); }
+  .status-dot {
+    width:8px; height:8px; border-radius:50%;
+    background: var(--green);
+    animation: blink 1s step-end infinite;
+    display:inline-block; margin-right:8px;
+  }
+  @keyframes blink { 50% { opacity:0; } }
+
+  .hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 60px rgba(0,255,136,0.3);
+    margin-bottom: 10px;
+  }
+  .hero-name .accent { color: var(--green); }
+  .hero-name .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .hero-name .glitch::before,
+  .hero-name .glitch::after {
+    content: attr(data-text);
+    position: absolute; top:0; left:0; width:100%;
+  }
+  .hero-name .glitch::before {
+    color: var(--cyan);
+    animation: glitch1 3s infinite linear;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    opacity: 0.6;
+  }
+  .hero-name .glitch::after {
+    color: var(--red);
+    animation: glitch2 3s infinite linear;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    opacity: 0.6;
+  }
+  @keyframes glitch1 {
+    0%,90%,100% { transform: none; opacity:0; }
+    92% { transform: translateX(-3px); opacity:0.6; }
+    94% { transform: translateX(3px); opacity:0.6; }
+    96% { transform: none; opacity:0; }
+  }
+  @keyframes glitch2 {
+    0%,88%,100% { transform: none; opacity:0; }
+    90% { transform: translateX(3px); opacity:0.6; }
+    93% { transform: translateX(-3px); opacity:0.6; }
+    95% { transform: none; opacity:0; }
+  }
+
+  .hero-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--text-dim);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .hero-title .t-highlight { color: var(--cyan); }
+
+  .hero-desc {
+    font-size: 18px; line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 650px;
+    margin-bottom: 50px;
+    font-weight: 400;
+    border-left: 2px solid var(--green);
+    padding-left: 20px;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap:12px;
+    margin-bottom: 50px;
+  }
+  .badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--green);
+    letter-spacing: 2px;
+    background: var(--panel);
+    position: relative;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+  .badge:hover { background: rgba(0,255,136,0.1); border-color: var(--green); }
+
+  .hero-cta {
+    display: flex; gap: 20px; flex-wrap:wrap;
+  }
+  .btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    clip-path: polygon(12px 0%,100% 0%,calc(100%-12px) 100%,0% 100%);
+    font-weight: 700;
+  }
+  .btn-primary:hover {
+    background: var(--cyan);
+    box-shadow: 0 0 30px rgba(0,255,136,0.5);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    border: 1px solid var(--green);
+    color: var(--green);
+    clip-path: polygon(12px 0%,100% 0%,calc(100%-12px) 100%,0% 100%);
+  }
+  .btn-secondary:hover {
+    background: rgba(0,255,136,0.1);
+    box-shadow: 0 0 20px rgba(0,255,136,0.2);
+    transform: translateY(-2px);
+  }
+
+  /* TERMINAL WINDOW */
+  .terminal {
+    position: absolute; right: 60px; top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    background: rgba(2,10,6,0.9);
+    border: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    display: none;
+  }
+  @media(min-width:1300px){ .terminal { display:block; } }
+  .terminal-bar {
+    background: rgba(0,255,136,0.08);
+    padding: 8px 14px;
+    display:flex; align-items:center; gap:8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-dot { width:10px; height:10px; border-radius:50%; }
+  .t-dot.red { background:#ff5f57; }
+  .t-dot.yellow { background:#ffbd2e; }
+  .t-dot.green { background:#28ca42; }
+  .terminal-title { color: var(--text-dim); font-size:11px; margin-left:auto; }
+  .terminal-body { padding: 16px; line-height: 1.8; color: var(--green); min-height: 240px; }
+  .t-line { margin-bottom: 4px; }
+  .t-prompt { color: var(--cyan); }
+  .t-output { color: var(--text-dim); }
+  .t-success { color: var(--green); }
+  .t-warn { color: var(--yellow); }
+  .t-cursor-blink { animation: blink 0.8s step-end infinite; }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green), var(--cyan), var(--green), transparent);
+    margin: 0 60px;
+    opacity: 0.3;
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--green);
+    letter-spacing: 5px; text-transform: uppercase;
+    margin-bottom: 16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background: var(--border); }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; color:#fff;
+    line-height:1.1;
+    margin-bottom: 30px;
+  }
+  .section-title .hl { color: var(--green); }
+
+  .about-text {
+    font-size: 16px; line-height: 1.9;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-box {
+    border: 1px solid var(--border);
+    padding: 20px;
+    background: var(--panel);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-box::before {
+    content:'';
+    position:absolute; top:0; left:0;
+    width:3px; height:100%;
+    background: var(--green);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .stat-box:hover::before { transform: scaleY(1); }
+  .stat-box:hover { border-color: var(--green); }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 32px; font-weight:900;
+    color: var(--green);
+    line-height:1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 2px; text-transform:uppercase;
+  }
+
+  /* SKILL BARS */
+  .skills-visual {
+    display: flex; flex-direction:column; gap:16px;
+  }
+  .skill-item {}
+  .skill-header {
+    display:flex; justify-content:space-between;
+    margin-bottom:8px;
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px;
+  }
+  .skill-name { color: var(--text); letter-spacing:2px; text-transform:uppercase; }
+  .skill-pct { color: var(--green); }
+  .skill-bar-bg {
+    height: 4px;
+    background: rgba(0,255,136,0.1);
+    position:relative; overflow:hidden;
+  }
+  .skill-bar-fill {
+    height:100%;
+    background: linear-gradient(to right, var(--green-dim), var(--green));
+    width:0%; transition: width 1.5s ease;
+    position:relative;
+  }
+  .skill-bar-fill::after {
+    content:'';
+    position:absolute; right:0; top:-2px;
+    width:8px; height:8px;
+    background: var(--green);
+    border-radius:50%;
+    box-shadow: 0 0 10px var(--green);
+  }
+
+  /* CERTS SECTION */
+  #certs {
+    padding: 100px 60px;
+    background: linear-gradient(to bottom, transparent, rgba(0,255,136,0.02), transparent);
+  }
+  .certs-header { text-align:center; margin-bottom:70px; }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 24px;
+  }
+  .cert-card {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .cert-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(0,255,136,0.06) 0%, transparent 50%);
+    opacity:0; transition: opacity 0.4s;
+  }
+  .cert-card:hover { border-color: var(--green); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,255,136,0.1); }
+  .cert-card:hover::before { opacity:1; }
+  .cert-icon {
+    font-size: 32px; margin-bottom:16px;
+    display:block;
+  }
+  .cert-issuer {
+    font-family:'Share Tech Mono',monospace;
+    font-size:10px; color: var(--green);
+    letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .cert-name {
+    font-family:'Rajdhani',sans-serif;
+    font-size:20px; font-weight:700;
+    color:#fff; margin-bottom:10px;
+    line-height:1.2;
+  }
+  .cert-desc {
+    font-size:13px; color:var(--text-dim); line-height:1.6;
+  }
+  .cert-corner {
+    position:absolute; top:0; right:0;
+    width:20px; height:20px;
+    border-left:1px solid var(--green);
+    border-bottom:1px solid var(--green);
+  }
+
+  /* SKILLS SECTION */
+  #skills {
+    padding: 100px 60px;
+  }
+  .skills-header { margin-bottom:70px; }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+    gap: 16px;
+  }
+  .tool-item {
+    border: 1px solid var(--border);
+    padding: 20px 16px;
+    text-align:center;
+    background: var(--panel);
+    transition: all 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .tool-item::after {
+    content:'';
+    position:absolute; bottom:0; left:0;
+    width:0%; height:2px;
+    background: var(--green);
+    transition: width 0.4s;
+  }
+  .tool-item:hover { border-color: var(--green); background: rgba(0,255,136,0.06); transform:translateY(-3px); }
+  .tool-item:hover::after { width:100%; }
+  .tool-name {
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px; color:var(--text);
+    letter-spacing:1px;
+  }
+  .tool-type {
+    font-size:10px; color:var(--text-dim);
+    margin-top:4px; letter-spacing:1px;
+  }
+
+  .skills-categories {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px; margin-top: 60px;
+  }
+  .skill-cat {
+    border: 1px solid var(--border);
+    padding: 30px;
+    background: var(--panel);
+    position:relative;
+  }
+  .skill-cat-title {
+    font-family:'Orbitron',monospace;
+    font-size:13px; color:var(--green);
+    letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-cat-title .icon { font-size:16px; }
+  .skill-list { list-style:none; }
+  .skill-list li {
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px; color:var(--text-dim);
+    padding: 6px 0;
+    border-bottom:1px solid rgba(0,255,136,0.05);
+    display:flex; align-items:center; gap:8px;
+    letter-spacing:1px;
+    transition: color 0.3s;
+  }
+  .skill-list li:hover { color: var(--text); }
+  .skill-list li::before { content:'›'; color:var(--green); font-size:16px; }
+
+  /* EXPERIENCE */
+  #experience {
+    padding: 100px 60px;
+    background: linear-gradient(to bottom, transparent, rgba(0,255,136,0.015), transparent);
+  }
+  .exp-header { margin-bottom: 70px; }
+  .exp-timeline { position:relative; padding-left:40px; }
+  .exp-timeline::before {
+    content:'';
+    position:absolute; left:0; top:0; bottom:0;
+    width:1px; background: linear-gradient(to bottom, transparent, var(--green), transparent);
+  }
+  .exp-item {
+    position:relative; padding-bottom:60px;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .exp-dot {
+    position:absolute; left:-47px; top:4px;
+    width:14px; height:14px;
+    border:2px solid var(--green);
+    background:var(--bg);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%,100% { box-shadow:0 0 0 0 rgba(0,255,136,0.4); }
+    50% { box-shadow:0 0 0 8px rgba(0,255,136,0); }
+  }
+  .exp-date {
+    font-family:'Share Tech Mono',monospace;
+    font-size:11px; color:var(--green);
+    letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:8px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .exp-date .active-tag {
+    background:rgba(0,255,136,0.1); border:1px solid var(--green);
+    padding:2px 8px; font-size:9px; color:var(--green);
+    animation: blink 2s step-end infinite;
+  }
+  .exp-role {
+    font-family:'Orbitron',monospace;
+    font-size:22px; color:#fff; font-weight:700;
+    margin-bottom:6px;
+  }
+  .exp-company {
+    font-size:15px; color:var(--cyan);
+    font-family:'Share Tech Mono',monospace;
+    letter-spacing:2px; margin-bottom:20px;
+  }
+  .exp-duties { list-style:none; }
+  .exp-duties li {
+    font-size:15px; color:var(--text-dim);
+    padding:8px 0;
+    padding-left:20px;
+    position:relative;
+    line-height:1.6;
+    border-bottom: 1px solid rgba(0,255,136,0.05);
+  }
+  .exp-duties li::before {
+    content:'//';
+    position:absolute; left:0;
+    color:var(--green); font-family:'Share Tech Mono',monospace;
+    font-size:11px;
+  }
+
+  /* BUG BOUNTY */
+  #bugbounty {
+    padding: 100px 60px;
+  }
+  .bb-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 30px; margin-top:60px;
+  }
+  .bb-card {
+    border: 1px solid var(--border);
+    padding: 40px;
+    background: var(--panel);
+    position:relative; overflow:hidden;
+    transition: all 0.4s;
+  }
+  .bb-card:hover { border-color: var(--green); box-shadow: 0 0 40px rgba(0,255,136,0.08); }
+  .bb-card-num {
+    font-family:'Orbitron',monospace;
+    font-size:60px; font-weight:900;
+    color: rgba(0,255,136,0.08);
+    position:absolute; right:20px; bottom:-10px;
+    line-height:1;
+  }
+  .bb-platform {
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px; color:var(--cyan);
+    letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .bb-platform::before { content:'◈'; color:var(--green); }
+  .bb-title {
+    font-family:'Rajdhani',sans-serif;
+    font-size:24px; font-weight:700; color:#fff;
+    margin-bottom:12px;
+  }
+  .bb-desc { font-size:15px; color:var(--text-dim); line-height:1.7; }
+
+  /* EDUCATION */
+  #education {
+    padding: 80px 60px;
+    background: linear-gradient(to bottom, transparent, rgba(0,255,136,0.015), transparent);
+  }
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 50px;
+    background: var(--panel);
+    display:grid; grid-template-columns:1fr auto;
+    gap:40px; align-items:center;
+    max-width: 800px;
+    position:relative; overflow:hidden;
+    margin-top: 50px;
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+  }
+  .edu-degree {
+    font-family:'Orbitron',monospace;
+    font-size:22px; color:#fff; font-weight:700;
+    margin-bottom:10px;
+  }
+  .edu-school {
+    font-family:'Share Tech Mono',monospace;
+    font-size:13px; color:var(--cyan);
+    letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .edu-years {
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px; color:var(--text-dim);
+    letter-spacing:2px;
+  }
+  .edu-gpa {
+    text-align:center;
+    border-left: 1px solid var(--border);
+    padding-left:40px;
+  }
+  .gpa-num {
+    font-family:'Orbitron',monospace;
+    font-size:42px; font-weight:900;
+    color:var(--green); display:block;
+  }
+  .gpa-label {
+    font-family:'Share Tech Mono',monospace;
+    font-size:10px; color:var(--text-dim);
+    letter-spacing:3px; text-transform:uppercase;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 100px 60px;
+    text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .contact-glow {
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at center bottom, rgba(0,255,136,0.06) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .contact-title {
+    font-family:'Orbitron',monospace;
+    font-size:clamp(36px,5vw,72px);
+    font-weight:900; color:#fff;
+    margin-bottom:20px;
+    text-shadow: 0 0 40px rgba(0,255,136,0.3);
+  }
+  .contact-title .hl { color:var(--green); }
+  .contact-sub {
+    font-family:'Share Tech Mono',monospace;
+    font-size:14px; color:var(--text-dim);
+    letter-spacing:3px; margin-bottom:60px;
+  }
+  .contact-links {
+    display:flex; gap:30px; justify-content:center;
+    flex-wrap:wrap; margin-bottom:60px;
+  }
+  .contact-link {
+    font-family:'Share Tech Mono',monospace;
+    font-size:12px; letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    text-decoration:none;
+    border:1px solid var(--border);
+    padding:16px 30px;
+    display:flex; align-items:center; gap:12px;
+    transition: all 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .contact-link::before {
+    content:''; position:absolute; inset:0;
+    background: var(--green); transform: scaleX(0);
+    transform-origin:left; transition: transform 0.3s;
+  }
+  .contact-link:hover::before { transform:scaleX(1); }
+  .contact-link:hover { color:#000; border-color:var(--green); }
+  .contact-link span { position:relative; z-index:1; }
+  .contact-icon { font-size:18px; position:relative; z-index:1; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Share Tech Mono',monospace;
+    font-size:11px; color:var(--text-dim);
+    letter-spacing:2px;
+    position:relative; z-index:10;
+  }
+  footer .hl { color:var(--green); }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position:absolute; bottom:40px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:'Share Tech Mono',monospace;
+    font-size:10px; color:var(--text-dim);
+    letter-spacing:3px;
+    animation: floatUpDown 2s ease-in-out infinite;
+  }
+  .scroll-line {
+    width:1px; height:50px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+  @keyframes floatUpDown {
+    0%,100% { transform:translateX(-50%) translateY(0); }
+    50% { transform:translateX(-50%) translateY(-10px); }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .reveal { opacity:0; transform:translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    #hero { padding:100px 24px 60px; }
+    #about { grid-template-columns:1fr; gap:40px; padding:60px 24px; }
+    #certs,#skills,#experience,#bugbounty,#education,#contact { padding:60px 24px; }
+    .skills-categories { grid-template-columns:1fr; }
+    .bb-grid { grid-template-columns:1fr; }
+    .edu-card { grid-template-columns:1fr; gap:20px; }
+    .edu-gpa { border-left:none; border-top:1px solid var(--border); padding:20px 0 0; }
+    footer { flex-direction:column; gap:10px; text-align:center; padding:20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Alkhalaf</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="status-dot"></span>
+      Available for opportunities
+    </div>
+    <h1 class="hero-name">
+      <span class="accent">Saad</span><br>
+      <span class="glitch" data-text="Alkhalaf">Alkhalaf</span>
+    </h1>
+    <div class="hero-title">
+      <span class="t-highlight">[ </span>Cyber Security Specialist<span class="t-highlight"> ]</span>
+    </div>
+    <p class="hero-desc">
+      Offensive & Defensive security expert specializing in Web, Mobile, and Network Penetration Testing. 
+      Red Team operator and Blue Team analyst — bridging attack and defense for total security resilience.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">eJPT Certified</span>
+      <span class="badge">eWPT Certified</span>
+      <span class="badge">eMAPT Certified</span>
+      <span class="badge">SOC L1</span>
+      <span class="badge">Bug Bounty Hunter</span>
+      <span class="badge">CTF Player</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Initialize Contact</a>
+      <a href="#certs" class="btn btn-secondary">View Credentials</a>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot red"></div>
+      <div class="t-dot yellow"></div>
+      <div class="t-dot green"></div>
+      <span class="terminal-title">saad@sec-ops:~$</span>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="section-label">// WHO I AM</div>
+    <h2 class="section-title">Security <span class="hl">Architect</span> of Digital Defense</h2>
+    <p class="about-text">
+      Cyber Security Specialist with deep expertise across both Red and Blue Team operations. 
+      I identify vulnerabilities before adversaries do — and build the defenses that stop them cold.
+    </p>
+    <p class="about-text">
+      From mobile app reversals to web application exploits, SIEM monitoring to log forensics — 
+      I operate across the full attack surface with precision and purpose.
+    </p>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3.6</div>
+        <div class="stat-label">GPA / 4.0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2x</div>
+        <div class="stat-label">Bug Bounty Platforms</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">CTF Challenges</div>
+      </div>
+    </div>
+  </div>
+  <div class="skills-visual reveal">
+    <div class="section-label">// EXPERTISE LEVELS</div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Web Penetration Testing</span><span class="skill-pct">92%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Mobile App Security</span><span class="skill-pct">88%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Network Penetration</span><span class="skill-pct">85%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">SIEM & Log Analysis</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">SOC Operations</span><span class="skill-pct">82%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span class="skill-name">Scripting & Automation</span><span class="skill-pct">78%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="certs-header reveal">
+    <div class="section-label" style="justify-content:center">// CREDENTIALS</div>
+    <h2 class="section-title" style="text-align:center">Professional <span class="hl">Certifications</span></h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-corner"></div>
+      <span class="cert-icon">🔓</span>
+      <div class="cert-issuer">eLearnSecurity</div>
+      <div class="cert-name">Junior Penetration Tester (eJPT)</div>
+      <div class="cert-desc">Foundations of penetration testing — network attacks, web exploitation, and vulnerability assessment.</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-corner"></div>
+      <span class="cert-icon">🌐</span>
+      <div class="cert-issuer">eLearnSecurity</div>
+      <div class="cert-name">Web App Penetration Tester (eWPT)</div>
+      <div class="cert-desc">Advanced web application security testing — OWASP Top 10, authentication bypass, injection attacks.</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-corner"></div>
+      <span class="cert-icon">📱</span>
+      <div class="cert-issuer">eLearnSecurity</div>
+      <div class="cert-name">Mobile App Penetration Tester (eMAPT)</div>
+      <div class="cert-desc">Android/iOS app security — reverse engineering, dynamic analysis, traffic interception.</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-corner"></div>
+      <span class="cert-icon">🛡️</span>
+      <div class="cert-issuer">TryHackMe</div>
+      <div class="cert-name">SOC Level 1</div>
+      <div class="cert-desc">Security Operations Center fundamentals — threat detection, SIEM monitoring, incident response.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <div class="section-label">// ARSENAL</div>
+    <h2 class="section-title">Tools & <span class="hl">Capabilities</span></h2>
+  </div>
+  <div class="tools-grid reveal">
+    <div class="tool-item"><div class="tool-name">Burp Suite</div><div class="tool-type">Web Testing</div></div>
+    <div class="tool-item"><div class="tool-name">Metasploit</div><div class="tool-type">Exploitation</div></div>
+    <div class="tool-item"><div class="tool-name">Nessus</div><div class="tool-type">Vuln Scan</div></div>
+    <div class="tool-item"><div class="tool-name">Splunk</div><div class="tool-type">SIEM</div></div>
+    <div class="tool-item"><div class="tool-name">ELK Stack</div><div class="tool-type">Log Analysis</div></div>
+    <div class="tool-item"><div class="tool-name">MobSF</div><div class="tool-type">Mobile</div></div>
+    <div class="tool-item"><div class="tool-name">Frida</div><div class="tool-type">Dynamic Analysis</div></div>
+    <div class="tool-item"><div class="tool-name">Wireshark</div><div class="tool-type">Network</div></div>
+    <div class="tool-item"><div class="tool-name">Nmap</div><div class="tool-type">Recon</div></div>
+    <div class="tool-item"><div class="tool-name">Windows Int.</div><div class="tool-type">Internals</div></div>
+  </div>
+
+  <div class="skills-categories reveal">
+    <div class="skill-cat">
+      <div class="skill-cat-title"><span class="icon">⚔️</span> Offensive</div>
+      <ul class="skill-list">
+        <li>Web App Penetration Testing</li>
+        <li>Mobile App Security</li>
+        <li>Network Penetration Testing</li>
+        <li>Vulnerability Assessment</li>
+        <li>Bug Bounty Hunting</li>
+        <li>CTF Competitions</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title"><span class="icon">🛡️</span> Defensive</div>
+      <ul class="skill-list">
+        <li>SOC Operations</li>
+        <li>SIEM Monitoring</li>
+        <li>Log Analysis & Forensics</li>
+        <li>Incident Response</li>
+        <li>Endpoint Security</li>
+        <li>Threat Detection</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title"><span class="icon">⚡</span> Technical</div>
+      <ul class="skill-list">
+        <li>Scripting & Automation</li>
+        <li>Application Security</li>
+        <li>Firewall & Encryption</li>
+        <li>Network Security</li>
+        <li>Windows Internals</li>
+        <li>Server Administration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-header reveal">
+    <div class="section-label">// OPERATIONS LOG</div>
+    <h2 class="section-title">Work <span class="hl">Experience</span></h2>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-date">
+        Feb 2025 — Present
+        <span class="active-tag">◉ ACTIVE</span>
+      </div>
+      <div class="exp-role">IT Specialist</div>
+      <div class="exp-company">Saudi Tech Company // Medinah, Saudi Arabia</div>
+      <ul class="exp-duties">
+        <li>Ensure network security and data integrity through firewalls, antivirus software, and encryption protocols</li>
+        <li>Manage installation, configuration, and maintenance of computer systems and servers</li>
+        <li>Provide technical assistance to end users — resolving hardware, software, and network issues at scale</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- BUG BOUNTY -->
+<section id="bugbounty">
+  <div class="reveal">
+    <div class="section-label">// HALL OF FAME</div>
+    <h2 class="section-title">Bug Bounty <span class="hl">Contributions</span></h2>
+  </div>
+  <div class="bb-grid">
+    <div class="bb-card reveal">
+      <div class="bb-card-num">01</div>
+      <div class="bb-platform">HackerOne</div>
+      <div class="bb-title">Global Vulnerability Disclosure</div>
+      <div class="bb-desc">Identified and responsibly disclosed multiple critical security vulnerabilities in web applications across the HackerOne platform, contributing to safer digital infrastructure worldwide.</div>
+    </div>
+    <div class="bb-card reveal">
+      <div class="bb-card-num">02</div>
+      <div class="bb-platform">bugbounty.sa</div>
+      <div class="bb-title">Saudi National Platform</div>
+      <div class="bb-desc">Active contributor to Saudi Arabia's national bug bounty platform — securing local organizations and government digital services through responsible vulnerability research.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="section-label">// ACADEMIC LOG</div>
+    <h2 class="section-title">Education <span class="hl">Background</span></h2>
+  </div>
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-degree">B.S. Cyber Security</div>
+      <div class="edu-school">University of Prince Mugrin</div>
+      <div class="edu-years">// 2019 — 2023</div>
+    </div>
+    <div class="edu-gpa">
+      <span class="gpa-num">3.6</span>
+      <span class="gpa-label">GPA / 4.0</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center">// ESTABLISH CONNECTION</div>
+    <h1 class="contact-title">Let's <span class="hl">Connect</span></h1>
+    <p class="contact-sub">Open to Red Team · Blue Team · Penetration Testing roles</p>
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:sad4muh@gmail.com" class="contact-link">
+      <span class="contact-icon">✉</span>
+      <span>sad4muh@gmail.com</span>
+    </a>
+    <a href="https://www.linkedin.com/in/saad-alkhalaf" target="_blank" class="contact-link">
+      <span class="contact-icon">💼</span>
+      <span>LinkedIn Profile</span>
+    </a>
+    <a href="tel:0536683152" class="contact-link">
+      <span class="contact-icon">📡</span>
+      <span>+966 536 683 152</span>
+    </a>
+  </div>
+  <div class="reveal">
+    <p style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text-dim);letter-spacing:2px;">
+      📍 Saudi Arabia &nbsp;|&nbsp; 🌐 Arabic + English
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 <span class="hl">Saad Alkhalaf</span> // Cyber Security Specialist</span>
+  <span>Designed with <span class="hl">precision</span> & <span class="hl">purpose</span></span>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx=0,my=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left = mx+'px';
+  cursor.style.top = my+'px';
+  setTimeout(()=>{ trail.style.left=mx+'px'; trail.style.top=my+'px'; },60);
+});
+
+// MATRIX RAIN
+const canvas = document.getElementById('matrix-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', ()=>{ canvas.width=window.innerWidth; canvas.height=window.innerHeight; initMatrix(); });
+
+const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン';
+let drops = [];
+function initMatrix(){
+  drops = [];
+  const cols = Math.floor(canvas.width/16);
+  for(let i=0;i<cols;i++) drops[i] = Math.random()*canvas.height/16;
+}
+initMatrix();
+
+function drawMatrix(){
+  ctx.fillStyle = 'rgba(2,10,6,0.05)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#00ff88';
+  ctx.font = '14px Share Tech Mono';
+  drops.forEach((y,x)=>{
+    const c = chars[Math.floor(Math.random()*chars.length)];
+    ctx.globalAlpha = Math.random()*0.5+0.2;
+    ctx.fillText(c, x*16, y*16);
+    if(y*16>canvas.height && Math.random()>0.975) drops[x]=0;
+    drops[x]+=0.5;
+  });
+  ctx.globalAlpha=1;
+}
+setInterval(drawMatrix,60);
+
+// TERMINAL TYPING
+const termLines = [
+  {type:'prompt', text:'nmap -sV 192.168.1.0/24'},
+  {type:'output', text:'Starting Nmap 7.94...'},
+  {type:'output', text:'Scanning 256 hosts...'},
+  {type:'success', text:'[+] 23/tcp  open  telnet'},
+  {type:'success', text:'[+] 80/tcp  open  http nginx'},
+  {type:'warn', text:'[!] 443/ssl VULNERABLE: CVE-2023'},
+  {type:'prompt', text:'python3 exploit.py --target'},
+  {type:'success', text:'[+] Shell obtained!'},
+  {type:'prompt', text:'whoami'},
+  {type:'success', text:'root@target:~#'},
+  {type:'prompt', text:'cat /etc/shadow'},
+  {type:'output', text:'Reporting to security team...'},
+  {type:'success', text:'[+] Responsible disclosure sent ✓'},
+];
+
+const termBody = document.getElementById('terminalBody');
+let lineIdx=0;
+function typeLine(){
+  if(lineIdx>=termLines.length) { lineIdx=0; termBody.innerHTML=''; }
+  const l = termLines[lineIdx++];
+  const div = document.createElement('div');
+  div.className = 't-line';
+  let prefix = '';
+  if(l.type==='prompt') prefix='<span class="t-prompt">saad@sec-ops:~$ </span>';
+  div.className = `t-line t-${l.type}`;
+  div.innerHTML = prefix + l.text;
+  termBody.appendChild(div);
+  if(termBody.children.length>12) termBody.removeChild(termBody.children[0]);
+  const delay = l.type==='output'?800:l.type==='prompt'?1200:600;
+  setTimeout(typeLine, delay);
+}
+setTimeout(typeLine,1000);
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, {threshold:0.1});
+revealEls.forEach(el=>observer.observe(el));
+
+// SKILL BARS
+const skillBars = document.querySelectorAll('.skill-bar-fill');
+const barObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.width + '%';
+      barObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+skillBars.forEach(b=>barObserver.observe(b));
+
+// GLITCH EFFECT on hover for hero name
+const glitchEl = document.querySelector('.glitch');
+if(glitchEl){
+  setInterval(()=>{
+    glitchEl.style.animation='none';
+    setTimeout(()=>{ glitchEl.style.animation=''; },50);
+  },4000);
+}
+</script>
+</body>
+</html>
